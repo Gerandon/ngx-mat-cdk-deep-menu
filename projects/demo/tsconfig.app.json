@@ -4,7 +4,15 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/app",
-    "types": []
+    "types": [],
+    "paths": {
+      "@gerandon/ngx-mat-cdk-deep-menu": [
+        "./../../dist/ngx-mat-cdk-deep-menu"
+      ],
+      "@gerandon/ngx-mat-cdk-deep-menu/menu-item": [
+        "./../../dist/ngx-mat-cdk-deep-menu/menu-item"
+      ]
+    }
   },
   "include": [
     "src/**/*.ts"

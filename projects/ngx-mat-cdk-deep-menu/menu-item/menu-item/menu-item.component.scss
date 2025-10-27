@@ -1,5 +1,12 @@
 @use '@angular/material' as mat;
 
+.w-100 {
+  width: 100% !important;
+}
+.d-none {
+  display: none !important;
+}
+
 gerandon-menu-item.sub-menu {
   min-height: 50px;
   width: 240px;
