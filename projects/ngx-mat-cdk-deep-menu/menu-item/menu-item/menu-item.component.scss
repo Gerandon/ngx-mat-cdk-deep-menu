@@ -1,0 +1,19 @@
+@use '@angular/material' as mat;
+
+gerandon-menu-item.sub-menu {
+  min-height: 50px;
+  width: 240px;
+  display: flex;
+  text-align: center;
+  align-items: center;
+}
+gerandon-menu-item:not(.sub-menu) {
+  button, a {
+    color: inherit !important;
+  }
+}
+.menu-item-overlay {
+  display: flex;
+  background-color: white !important;
+  border-radius: 8px;
+}

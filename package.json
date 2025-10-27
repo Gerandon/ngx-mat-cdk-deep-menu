@@ -5,7 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build-prod": "ng build --configuration production demo",
+    "build:lib": "ng build ngx-mat-cdk-deep-menu",
+    "watch:lib": "ng build ngx-mat-cdk-deep-menu--watch",
     "watch": "ng build --watch --configuration development",
+    "all": "npm run build:lib && npm run watch",
+    "pack:lib": "npm run build:lib && cd ./dist/ngx-mat-cdk-deep-menu && npm pack",
     "test": "ng test"
   },
   "private": true,

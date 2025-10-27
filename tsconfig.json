@@ -8,9 +8,9 @@
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "paths": {
-      "ngx-mat-cdk-deep-menu": [
-        "./dist/ngx-mat-cdk-deep-menu"
-      ]
+      "@gerandon/ngx-mat-cdk-deep-menu/menu-item": [
+        "./dist/ngx-mat-cdk-deep-menu/menu-item"
+      ],
     },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,

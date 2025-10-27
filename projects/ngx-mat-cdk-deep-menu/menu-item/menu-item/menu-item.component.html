@@ -1,0 +1,73 @@
+@if(item().urlFragment) {
+  <a matButton [routerLink]="item().urlFragment" class="mat-body-2">{{ item().label }}</a>
+} @else {
+  @if (item().children?.length) {
+    <!-- a instead of button, because mat-menu-item is ignoring typography on button tag... -->
+    <button #trigger="cdkOverlayOrigin"
+            mat-button
+            class="mat-body-2"
+            type="button"
+            cdkOverlayOrigin
+            (click)="overlayOpen = !overlayOpen; cdr.detectChanges()">
+      {{ item().label }}
+    </button>
+    <ng-template
+      cdkConnectedOverlay
+      [cdkConnectedOverlayOrigin]="trigger"
+      [cdkConnectedOverlayOpen]="overlayOpen"
+      [cdkConnectedOverlayLockPosition]="false"
+      [cdkConnectedOverlayHasBackdrop]="true"
+      [cdkConnectedOverlayGrowAfterOpen]="true"
+      [cdkConnectedOverlayFlexibleDimensions]="true"
+      (overlayOutsideClick)="overlayOpen = false"
+      (detach)="overlayOpen = false">
+      <div class="menu-item-overlay">
+        <ng-container [ngTemplateOutlet]="subItemTemplate" [ngTemplateOutletContext]="{ children: item().children }"></ng-container>
+      </div>
+    </ng-template>
+  } @else {
+    <!-- a instead of button, because mat-menu-item is ignoring typography on button tag... -->
+    <a mat-menu-item>{{ item().label }}</a>
+  }
+}
+<ng-template #subItemTemplate let-children="children">
+  <mat-selection-list #selectionList [multiple]="false" class="d-none">
+    @for(subItem of children; track subItem) {
+      <mat-list-option [value]="subItem">{{subItem.label}}</mat-list-option>
+    }
+  </mat-selection-list>
+  <mat-list>
+    @for(subItem of children; track subItem) {
+      <mat-list-item>
+        @if (subItem.children?.length) {
+          <button mat-button
+                  type="button"
+                  class="w-100"
+                  (click)="openSelection(selectionList, subItem)">
+            {{ subItem.label }}
+            @if(selectionList.selectedOptions.selected[0] && selectionList.selectedOptions.selected[0].value.label === subItem.label) {
+              <mat-icon iconPositionEnd>
+                keyboard_arrow_right
+              </mat-icon>
+            } @else {
+              <mat-icon iconPositionEnd>
+                keyboard_arrow_down
+              </mat-icon>
+            }
+          </button>
+        } @else {
+          <a mat-button
+             class="w-100 mat-body-2"
+             routerLinkActive="active-router-link"
+             [routerLink]="subItem.urlFragment"
+             (click)="selectionList.deselectAll()">
+            {{ subItem.label }}
+          </a>
+        }
+      </mat-list-item>
+    }
+  </mat-list>
+  @if(selectionList.selectedOptions.selected[0] && selectionList.selectedOptions.selected[0].value; as selected) {
+    <ng-container [ngTemplateOutlet]="subItemTemplate" [ngTemplateOutletContext]="{ children: selected.children }"></ng-container>
+  }
+</ng-template>
